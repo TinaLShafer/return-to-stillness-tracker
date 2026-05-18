@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Return to Stillness · 28-Day Journey Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --parchment:    #F5F0E8;
+  --parchment-dk: #EDE6D6;
+  --ink:          #2C2416;
+  --ink-mid:      #5C4F3A;
+  --ink-soft:     #8C7E6A;
+  --ink-faint:    #BFB49E;
+  --gold:         #C9A84C;
+  --gold-light:   #E8C870;
+  --gold-pale:    #F5E8B8;
+  --gold-deep:    #A07830;
+  --sage:         #4a7a60;
+  --sage-light:   #6a9a80;
+  --sage-pale:    #D8EDE4;
+  --border:       rgba(139,104,64,0.2);
+  --border-gold:  rgba(201,168,76,0.4);
+  --shadow:       rgba(44,36,22,0.08);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body {
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: "Jost", sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ═══ FLOATING PHRASES ═══ */
+.float-phrase {
+  position: fixed;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  color: rgba(160,120,48,0.13);
+  font-size: clamp(11px,1.4vw,15px);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 0;
+  animation: floatAcross linear infinite;
+}
+@keyframes floatAcross {
+  0%   { transform: translateX(-110vw); opacity: 0; }
+  5%   { opacity: 1; }
+  92%  { opacity: 1; }
+  100% { transform: translateX(110vw); opacity: 0; }
+}
+
+/* ═══ HEADER ═══ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 20px var(--shadow);
+}
+.header-overlay {
+  background: linear-gradient(180deg, var(--parchment-dk) 0%, var(--parchment) 100%);
+  border-bottom: 1px solid var(--border-gold);
+  padding: 20px 28px 0;
+  box-shadow: 0 2px 20px var(--shadow);
+}
+.header-scene {
+  position: absolute;
+  top: -8px;
+  right: 0;
+  width: 120px;
+  height: 120px;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 12px rgba(201,168,76,0.25));
+}
+@keyframes flameFlicker {
+  0%,100%{transform:scaleX(1) scaleY(1);}
+  25%{transform:scaleX(.93) scaleY(1.06);}
+  50%{transform:scaleX(1.05) scaleY(.95);}
+  75%{transform:scaleX(.97) scaleY(1.04);}
+}
+@keyframes glowPulse {0%,100%{opacity:.55;}50%{opacity:1;}}
+.flame-body { transform-origin: center bottom; animation: flameFlicker 2.1s ease-in-out infinite; }
+.candle-glow { animation: glowPulse 2.4s ease-in-out infinite; }
+
+.header-inner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.header-titles {
+  padding: 10px 0 0;
+}
+.header-eyebrow {
+  font-size: 9px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+.header-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(22px, 3.5vw, 38px);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink);
+  line-height: 1.1;
+  margin-bottom: 2px;
+  text-decoration: none;
+  display: block;
+  transition: color 0.2s;
+}
+.header-title:hover { color: var(--gold-deep); }
+.header-title em { font-style: normal; color: var(--gold-deep); }
+.header-sub {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+}
+.phase-nav {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-top: 1px solid var(--border);
+}
+.phase-nav::-webkit-scrollbar{display:none;}
+.phase-tab {
+  background: transparent;
+  border: none;
+  padding: 10px 16px;
+  font-family: "Jost", sans-serif;
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+  white-space: nowrap;
+}
+.phase-tab:hover { color: var(--gold-deep); }
+.phase-tab.active { color: var(--gold-deep); border-bottom-color: var(--gold); }
+
+/* ═══ MAIN ═══ */
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 36px 24px 60px;
+  position: relative;
+  z-index: 1;
+}
+.phase-panel { display: none; }
+.phase-panel.active { display: block; }
+
+/* ═══ PROGRESS ═══ */
+.progress-wrap {
+  background: white;
+  border: 1px solid var(--border-gold);
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin-bottom: 28px;
+  box-shadow: 0 2px 12px var(--shadow);
+}
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.progress-label-text {
+  font-size: 9px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+.progress-count {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--gold-deep);
+}
+.progress-bar-bg {
+  height: 6px;
+  background: rgba(139,104,64,0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  border-radius: 999px;
+  transition: width 0.6s ease;
+}
+
+/* ═══ PHASE INTRO ═══ */
+.phase-intro { margin-bottom: 24px; }
+.phase-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  background: var(--gold-pale);
+  border: 1px solid var(--border-gold);
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  margin-bottom: 12px;
+}
+.phase-heading {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(20px, 2.5vw, 27px);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink);
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+.phase-heading em { font-style: normal; color: var(--gold-deep); }
+.phase-body {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 16.5px;
+  font-style: italic;
+  color: var(--ink-mid);
+  line-height: 1.8;
+}
+
+/* ═══ PRACTICE CARDS ═══ */
+.practice-grid { display: flex; flex-direction: column; gap: 12px; }
+.practice-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: center;
+  box-shadow: 0 2px 10px var(--shadow);
+  transition: box-shadow 0.2s, border-color 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.practice-card::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: var(--border);
+  transition: background 0.3s;
+}
+.practice-card.completed {
+  background: linear-gradient(135deg, #FEFDF8 0%, #F8F4E8 100%);
+  border-color: var(--border-gold);
+}
+.practice-card.completed::before {
+  background: linear-gradient(180deg, var(--gold), var(--gold-deep));
+}
+.practice-day {
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-weight: 500;
+  margin-bottom: 3px;
+}
+.practice-name {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.25;
+  margin-bottom: 3px;
+}
+.practice-insight {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 13.5px;
+  font-style: italic;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+.check-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-gold);
+  background: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.25s ease;
+  font-size: 17px;
+}
+.check-btn:hover { border-color: var(--gold); background: var(--gold-pale); }
+.practice-card.completed .check-btn {
+  background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+  border-color: var(--gold-deep);
+  box-shadow: 0 2px 10px rgba(201,168,76,0.35);
+}
+
+/* ═══ HABIT TRACKER ═══ */
+.habit-intro {
+  background: var(--sage-pale);
+  border: 1px solid rgba(74,122,96,0.25);
+  border-left: 3px solid var(--sage);
+  border-radius: 0 10px 10px 0;
+  padding: 14px 18px;
+  margin-bottom: 24px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 15.5px;
+  font-style: italic;
+  color: var(--ink-mid);
+  line-height: 1.75;
+}
+.week-section { margin-bottom: 24px; }
+.week-label {
+  font-size: 9px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  font-weight: 500;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.week-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.habit-days { display: flex; flex-direction: column; gap: 8px; }
+.habit-day-row {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: grid;
+  grid-template-columns: 56px 1fr auto auto;
+  gap: 10px;
+  align-items: center;
+  box-shadow: 0 1px 6px var(--shadow);
+  transition: border-color 0.2s, background 0.2s;
+}
+.habit-day-row.both-done {
+  border-color: var(--border-gold);
+  background: linear-gradient(135deg, #FEFDF8 0%, #F8F4E8 100%);
+}
+.habit-day-num {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  text-align: center;
+  line-height: 1.2;
+}
+.habit-day-num span {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-weight: 400;
+  font-style: normal;
+  font-family: "Jost", sans-serif;
+}
+.habit-prompt {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+.habit-check {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.habit-check-label {
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-weight: 500;
+  font-family: "Jost", sans-serif;
+}
+.habit-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  transition: all 0.2s ease;
+  color: var(--ink-faint);
+}
+.habit-btn:hover { border-color: var(--gold); background: var(--gold-pale); }
+.habit-btn.done {
+  background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+  border-color: var(--gold-deep);
+  box-shadow: 0 2px 8px rgba(201,168,76,0.3);
+  color: white;
+}
+
+/* ═══ TAKEAWAY ═══ */
+.takeaway {
+  background: linear-gradient(135deg, var(--parchment-dk) 0%, #EEE6D0 100%);
+  border: 1px solid var(--border-gold);
+  border-radius: 14px;
+  padding: 22px 26px;
+  margin: 28px 0;
+  text-align: center;
+}
+.takeaway-label {
+  font-size: 9px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+.takeaway-text {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 17px;
+  font-style: italic;
+  color: var(--ink);
+  line-height: 1.8;
+}
+
+/* ═══ FOOTER ═══ */
+.site-footer {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 22px 24px 40px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+.footer-logo {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 16px;
+  margin-bottom: 10px;
+}
+.footer-links a {
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--gold-deep); }
+.footer-cta-link {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 26px;
+  background: linear-gradient(135deg, rgba(201,168,76,0.15) 0%, rgba(201,168,76,0.08) 100%);
+  border: 1px solid var(--border-gold);
+  border-radius: 999px;
+  color: var(--gold-deep);
+  font-family: "Jost", sans-serif;
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.footer-cta-link:hover {
+  background: linear-gradient(135deg, rgba(201,168,76,0.25) 0%, rgba(201,168,76,0.15) 100%);
+}
+.reset-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--ink-faint);
+  font-family: "Jost", sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  cursor: pointer;
+  margin-top: 14px;
+  transition: color 0.2s, border-color 0.2s;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+.reset-btn:hover { color: var(--ink-soft); border-color: var(--border-gold); }
+
+@media(max-width:580px){
+  .header-overlay { padding: 0 14px; }
+  .header-titles { padding-right: 130px; }
+  main { padding: 24px 14px 48px; }
+  .habit-day-row { grid-template-columns: 44px 1fr auto auto; gap: 7px; }
+}
+
+/* ═══ DAY BOX GRID ═══ */
+.day-box-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.day-box {
+  aspect-ratio: 1;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 4px var(--shadow);
+  gap: 4px;
+}
+.day-box:hover { border-color: var(--gold); transform: translateY(-1px); box-shadow: 0 4px 12px var(--shadow); }
+.day-box.half { background: var(--gold-pale); border-color: var(--border-gold); }
+.day-box.full { background: linear-gradient(135deg, #F5E8B0, #EDD878); border-color: var(--gold); box-shadow: 0 2px 10px rgba(201,168,76,0.3); }
+.day-box-num {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink-mid);
+  line-height: 1;
+}
+.day-box.full .day-box-num { color: var(--ink); }
+.day-box-dots { display: flex; gap: 3px; }
+.dot { width: 5px; height: 5px; border-radius: 50%; background: var(--border); }
+.dot.lit { background: var(--gold-deep); }
+
+/* PROMPT CARD */
+.prompt-card {
+  background: white;
+  border: 1px solid var(--border-gold);
+  border-radius: 14px;
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 14px var(--shadow);
+  min-height: 80px;
+  transition: all 0.3s ease;
+}
+.prompt-card-inner { width: 100%; }
+.prompt-day-label {
+  font-size: 9px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+.prompt-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.prompt-half {
+  padding: 14px;
+  background: var(--parchment);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+.prompt-half.done { background: var(--gold-pale); border-color: var(--border-gold); }
+.prompt-time {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.prompt-card-text {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 15px;
+  font-style: italic;
+  color: var(--ink-mid);
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+.habit-btn {
+  width: auto;
+  height: auto;
+  border-radius: 999px;
+  padding: 5px 14px;
+  border: 1.5px solid var(--border-gold);
+  background: white;
+  cursor: pointer;
+  font-family: "Jost", sans-serif;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  transition: all 0.2s ease;
+}
+.habit-btn:hover { border-color: var(--gold); background: var(--gold-pale); color: var(--gold-deep); }
+.habit-btn.done {
+  background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+  border-color: var(--gold-deep);
+  color: white;
+  box-shadow: 0 2px 8px rgba(201,168,76,0.3);
+}
+
+@media(max-width:480px){
+  .day-box-grid { grid-template-columns: repeat(7,1fr); gap:5px; }
+  .day-box-num { font-size:13px; }
+  .prompt-pair { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- FLOATING PHRASES -->
+<div class="float-phrase" style="top:22%;animation-duration:38s;animation-delay:0s;">The return itself is the change.</div>
+<div class="float-phrase" style="top:45%;animation-duration:52s;animation-delay:14s;">Your body is waiting for you.</div>
+<div class="float-phrase" style="top:67%;animation-duration:44s;animation-delay:7s;">The journey begins within.</div>
+<div class="float-phrase" style="top:34%;animation-duration:60s;animation-delay:22s;">We don't manage stress here. We translate it.</div>
+<div class="float-phrase" style="top:78%;animation-duration:48s;animation-delay:30s;">The return itself is the change.</div>
+<div class="float-phrase" style="top:12%;animation-duration:56s;animation-delay:18s;">Seat. Feet. Ground. Begin.</div>
+
+<header class="site-header">
+  <div class="header-overlay">
+    <div class="header-inner" style="position:relative;">
+      <svg class="header-scene" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <line x1="32" y1="2" x2="32" y2="14" stroke="#C9A84C" stroke-width="1.2" opacity="0.7"/>
+        <circle cx="32" cy="15" r="2" fill="none" stroke="#C9A84C" stroke-width="1.2" opacity="0.7"/>
+        <path d="M20 20 Q32 13 44 20 L42 27 Q32 21 22 27 Z" fill="#8B7340" opacity="0.9"/>
+        <rect x="18" y="27" width="28" height="56" rx="2" fill="rgba(8,16,30,0.82)" stroke="#C9A84C" stroke-width="1" opacity="0.9"/>
+        <rect x="19.5" y="28.5" width="25" height="53" rx="1.5" fill="rgba(245,230,180,0.05)"/>
+        <line x1="32" y1="27" x2="32" y2="83" stroke="#C9A84C" stroke-width="0.6" opacity="0.4"/>
+        <line x1="26" y1="27" x2="26" y2="83" stroke="#C9A84C" stroke-width="0.4" opacity="0.25"/>
+        <line x1="38" y1="27" x2="38" y2="83" stroke="#C9A84C" stroke-width="0.4" opacity="0.25"/>
+        <line x1="18" y1="55" x2="46" y2="55" stroke="#C9A84C" stroke-width="0.6" opacity="0.3"/>
+        <ellipse class="candle-glow" cx="32" cy="58" rx="9" ry="11" fill="rgba(255,140,20,0.18)"/>
+        <g class="flame-body">
+          <path d="M32 70 C27 67 25 61 27.5 55 C29 50 31 48 32 43 C33 48 35 50 36.5 55 C39 61 37 67 32 70Z" fill="url(#fg1)"/>
+          <path d="M32 68 C28.5 65 27.5 61 29 56 C30 52 31.5 50 32 47 C32.5 50 34 52 35 56 C36.5 61 35.5 65 32 68Z" fill="url(#fg2)"/>
+          <ellipse cx="32" cy="63" rx="2.5" ry="3.5" fill="rgba(255,245,200,0.9)"/>
+        </g>
+        <rect x="29" y="70" width="6" height="6" rx="0.8" fill="#D4B896" opacity="0.8"/>
+        <path d="M16 83 L48 83 L51 89 L13 89 Z" fill="#8B7340" opacity="0.8"/>
+        <rect x="11" y="89" width="42" height="4" rx="1.5" fill="#A08840" opacity="0.7"/>
+        <rect x="10" y="95" width="60" height="3" rx="1.5" fill="rgba(139,104,64,0.15)"/>
+        <defs>
+          <linearGradient id="fg1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFF5C0"/>
+            <stop offset="30%" stop-color="#FF8C00" stop-opacity=".95"/>
+            <stop offset="70%" stop-color="#E84000" stop-opacity=".9"/>
+            <stop offset="100%" stop-color="#8B1A00" stop-opacity=".8"/>
+          </linearGradient>
+          <linearGradient id="fg2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="white"/>
+            <stop offset="40%" stop-color="#FFD040" stop-opacity=".9"/>
+            <stop offset="100%" stop-color="#FF6010" stop-opacity=".5"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="header-titles">
+        <div class="header-eyebrow">Soul Growth Circle · 28-Day Journey</div>
+        <a class="header-title" href="https://www.skool.com/bodydialoguemethod/classroom/ba00d2fa?md=3898150de47848a5969243f7298231d2" target="_blank" rel="noopener">Return to <em>Stillness</em></a>
+        <p class="header-sub">Seven practices. Twenty-eight days. The return itself is the change.</p>
+      </div>
+      <nav class="phase-nav">
+        <button class="phase-tab active" data-phase="phase1">Days 1–7 · The Practices</button>
+        <button class="phase-tab" data-phase="phase2">Days 8–28 · The Habit</button>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span class="progress-label-text">Your journey so far</span>
+      <span class="progress-count" id="progressCount">0 of 49 check-ins</span>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- PHASE 1 -->
+  <div class="phase-panel active" id="phase1">
+    <div class="phase-intro">
+      <div class="phase-badge">🌿 Days 1–7 · Arriving</div>
+      <h2 class="phase-heading">Seven practices to help you <em>land.</em></h2>
+      <p class="phase-body">Each practice is short. Each one is complete. Work through them one by one, or return to any practice whenever your body calls for it. Mark it done when you're ready. That's all.</p>
+    </div>
+    <div class="practice-grid" id="practiceGrid"></div>
+    <div class="takeaway">
+      <div class="takeaway-label">🕯️ When you've completed all seven</div>
+      <p class="takeaway-text">You've arrived. Now we build the habit. Move to Days 8–28 and begin your morning and evening practice — two minutes each, every day. The return itself is the change.</p>
+    </div>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div class="phase-panel" id="phase2">
+    <div class="phase-intro">
+      <div class="phase-badge">🌱 Days 8–28 · Building</div>
+      <h2 class="phase-heading">Two minutes. Morning and evening. <em>Every day.</em></h2>
+      <p class="phase-body">You already know how to return. Now we make it a daily living practice. Seat. Feet. Ground. Two minutes in the morning. Two minutes in the evening. Check off each one as you complete it.</p>
+    </div>
+    <div class="habit-intro">
+      By day eight your body already knows the anchor. You don't have to think about it. You just return. That knowing — that's what we're building on now.
+    </div>
+    <div id="habitGrid"></div>
+    <div class="takeaway">
+      <div class="takeaway-label">🕯️ Day 28</div>
+      <p class="takeaway-text">You did not need to be perfect. You needed to return. Every single time you came back — even once — that was the practice. The return itself is the change. It always was.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-logo">Soul Growth Studio · Tina L. Shafer</div>
+  <div class="footer-links">
+    <a href="https://tinalshafer.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>
+    <a href="https://tinalshafer.com/terms-conditions/" target="_blank" rel="noopener">Terms of Use</a>
+    <a href="https://tinalshafer.com/disclaimer/" target="_blank" rel="noopener">Disclaimer</a>
+  </div>
+  <a href="https://www.skool.com/bodydialoguemethod/classroom/ba00d2fa?md=3898150de47848a5969243f7298231d2" target="_blank" rel="noopener" class="footer-cta-link">Return to the Classroom 🕯️</a>
+  <br>
+  <button class="reset-btn" onclick="resetAll()">Reset my tracker</button>
+</footer>
+
+<script>
+const practices = [
+  { day:1, name:"Feel at Home in Your Body Again", insight:"You don't have to feel anything in particular. Just arrive." },
+  { day:2, name:"Use Your Breath to Return Quickly", insight:"One breath that actually moves is enough to begin." },
+  { day:3, name:"Find the Quiet Place Inside You", insight:"The quiet is already there. We're just learning to find it." },
+  { day:4, name:"Listen to What Your Body Is Telling You", insight:"Your body has been speaking. This is where we start listening." },
+  { day:5, name:"Give Yourself Permission to Stop", insight:"Stopping is not giving up. It is how we return." },
+  { day:6, name:"Hear the Voice Inside You", insight:"Beneath the noise, there is something that knows." },
+  { day:7, name:"Come Back to Yourself When Life Gets Hard", insight:"The return itself is the change. It always was." },
+];
+
+const morningPrompts = [
+  "What does my body need this morning?","Where do I feel steady right now?",
+  "What is asking for my attention today?","What would it feel like to move gently through this day?",
+  "What is present before the day begins?","Where does calm reside within me this morning?",
+  "What does my body want me to know before I begin?","What is here before the thinking starts?",
+  "Where am I right now, before anything else?","What needs to be honored before I move forward?",
+  "What is my body asking for today?","Where do I feel most at ease right now?",
+  "What is present that I haven't named yet?","What would it feel like to begin from stillness?",
+  "What does this morning feel like in my body?","Where is my breath right now?",
+  "What is already here before I do anything?","What does my body know that my mind hasn't caught up to?",
+  "What is steady in me right now?","What is asking to be noticed this morning?",
+  "Where is there ease in my body right now?",
+];
+
+const eveningPrompts = [
+  "What did my body carry today that I can put down now?","Where did I feel most present today?",
+  "What is ready to release before I rest?","What shifted in me today, even a little?",
+  "Where did I return to myself today?","What is my body asking for before sleep?",
+  "What do I want to leave at the door tonight?","What moved in me today that I want to honor?",
+  "Where did I feel the return today?","What is still here that I can let be?",
+  "What does my body need before rest?","What am I grateful my body carried today?",
+  "Where did I feel steady today, even briefly?","What wants to settle before sleep?",
+  "What is complete enough for tonight?","Where did my body show up for me today?",
+  "What do I want to bring into rest with me?","What can I put down before tomorrow?",
+  "What moved or shifted — even quietly — today?","What is my body's truth at the end of this day?",
+  "What is asking to be honored before I sleep?",
+];
+
+const STATE_KEY = "rts_tracker_v3";
+function loadState() {
+  try { const r = localStorage.getItem(STATE_KEY); if(r) return JSON.parse(r); } catch(e) {}
+  return { practices:{}, morning:{}, evening:{} };
+}
+function saveState(s) { try { localStorage.setItem(STATE_KEY, JSON.stringify(s)); } catch(e) {} }
+let state = loadState();
+
+function renderPractices() {
+  const grid = document.getElementById("practiceGrid");
+  grid.innerHTML = "";
+  practices.forEach(p => {
+    const done = !!state.practices[p.day];
+    const card = document.createElement("div");
+    card.className = "practice-card" + (done ? " completed" : "");
+    card.innerHTML = `<div>
+      <div class="practice-day">Practice ${p.day}</div>
+      <div class="practice-name">${p.name}</div>
+      <div class="practice-insight">${p.insight}</div>
+    </div>
+    <button class="check-btn" onclick="togglePractice(${p.day})">${done ? "🕯️" : "○"}</button>`;
+    grid.appendChild(card);
+  });
+}
+
+function togglePractice(day) {
+  state.practices[day] = !state.practices[day];
+  saveState(state); renderPractices(); updateProgress();
+}
+
+const WEEKS = [
+  { label:"Week 2 · Days 8–14", days:[8,9,10,11,12,13,14] },
+  { label:"Week 3 · Days 15–21", days:[15,16,17,18,19,20,21] },
+  { label:"Week 4 · Days 22–28", days:[22,23,24,25,26,27,28] },
+];
+
+function renderHabit() {
+  const grid = document.getElementById("habitGrid");
+  grid.innerHTML = "";
+  
+  const promptCard = document.createElement("div");
+  promptCard.id = "promptCard";
+  promptCard.className = "prompt-card";
+  promptCard.innerHTML = `<div class="prompt-card-inner"><p class="prompt-card-text">Select a day below to see your practice prompt.</p></div>`;
+  grid.appendChild(promptCard);
+
+  WEEKS.forEach(week => {
+    const section = document.createElement("div");
+    section.className = "week-section";
+    section.innerHTML = `<div class="week-label">${week.label}</div>`;
+    
+    const boxGrid = document.createElement("div");
+    boxGrid.className = "day-box-grid";
+    
+    week.days.forEach(d => {
+      const mDone = !!state.morning[d];
+      const eDone = !!state.evening[d];
+      const bothDone = mDone && eDone;
+      const halfDone = (mDone || eDone) && !bothDone;
+      
+      const box = document.createElement("div");
+      box.className = "day-box" + (bothDone ? " full" : halfDone ? " half" : "");
+      box.innerHTML = `<div class="day-box-num">${d}</div><div class="day-box-dots"><span class="${mDone?"dot lit":"dot"}"></span><span class="${eDone?"dot lit":"dot"}"></span></div>`;
+      box.onclick = () => showDayPrompt(d);
+      boxGrid.appendChild(box);
+    });
+    
+    section.appendChild(boxGrid);
+    grid.appendChild(section);
+  });
+}
+
+function showDayPrompt(d) {
+  const mDone = !!state.morning[d];
+  const eDone = !!state.evening[d];
+  const idx = d - 8;
+  const mPrompt = morningPrompts[idx % morningPrompts.length];
+  const ePrompt = eveningPrompts[idx % eveningPrompts.length];
+  
+  const card = document.getElementById("promptCard");
+  card.innerHTML = `
+    <div class="prompt-card-inner">
+      <div class="prompt-day-label">Day ${d}</div>
+      <div class="prompt-pair">
+        <div class="prompt-half ${mDone?"done":""}">
+          <div class="prompt-time">🌅 Morning</div>
+          <p class="prompt-card-text">${mPrompt}</p>
+          <button class="habit-btn ${mDone?"done":""}" onclick="toggleHabit('morning',${d}); showDayPrompt(${d});">${mDone?"✓ Done":"Mark done"}</button>
+        </div>
+        <div class="prompt-half ${eDone?"done":""}">
+          <div class="prompt-time">🌙 Evening</div>
+          <p class="prompt-card-text">${ePrompt}</p>
+          <button class="habit-btn ${eDone?"done":""}" onclick="toggleHabit('evening',${d}); showDayPrompt(${d});">${eDone?"✓ Done":"Mark done"}</button>
+        </div>
+      </div>
+    </div>`;
+  setTimeout(() => {
+    const headerH = document.querySelector(".site-header").offsetHeight;
+    const cardTop = card.getBoundingClientRect().top + window.pageYOffset - headerH - 16;
+    window.scrollTo({ top: cardTop, behavior: "smooth" });
+  }, 50);
+}
+
+function toggleHabit(type, day) {
+  state[type][day] = !state[type][day];
+  saveState(state); renderHabit(); updateProgress();
+}
+
+function updateProgress() {
+  const pc = Object.values(state.practices).filter(Boolean).length;
+  const mc = Object.values(state.morning).filter(Boolean).length;
+  const ec = Object.values(state.evening).filter(Boolean).length;
+  const total = pc + mc + ec;
+  const max = 7 + 21 + 21;
+  document.getElementById("progressCount").textContent = total + " of " + max + " check-ins";
+  document.getElementById("progressBar").style.width = Math.round((total/max)*100) + "%";
+}
+
+function resetAll() {
+  if(confirm("Reset your tracker and start fresh?")) {
+    localStorage.removeItem(STATE_KEY);
+    state = { practices:{}, morning:{}, evening:{} };
+    renderPractices(); renderHabit(); updateProgress();
+  }
+}
+
+document.querySelectorAll(".phase-tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".phase-tab").forEach(t => t.classList.remove("active"));
+    document.querySelectorAll(".phase-panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById(btn.dataset.phase).classList.add("active");
+  });
+});
+
+renderPractices(); renderHabit(); updateProgress();
+</script>
+</body>
+</html>

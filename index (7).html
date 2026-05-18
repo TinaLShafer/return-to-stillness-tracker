@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Return to Stillness — 7-Day Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --parchment: #FAF7F2;
+    --parchment-dark: #F2EDE4;
+    --gold: #C9B07A;
+    --gold-dark: #7A6035;
+    --gold-light: #E8D9B5;
+    --ink: #3B3226;
+    --ink-mid: #4A3F30;
+    --ink-soft: #7A6E5F;
+    --forest: #2C4A3E;
+    --cloak: #4A5568;
+    --cream: #FFFDF8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--parchment);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    padding: 2.5rem 1rem 2rem;
+    border-bottom: 0.5px solid var(--gold);
+    margin-bottom: 2rem;
+  }
+
+  .candle {
+    font-size: 28px;
+    display: block;
+    margin-bottom: 1rem;
+    animation: flicker 3s ease-in-out infinite;
+    position: relative;
+    z-index: 1;
+  }
+
+  @keyframes flicker {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.85; transform: scale(0.97); }
+  }
+
+  .series-label {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 300;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+  }
+
+  .subtitle {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    color: var(--ink-soft);
+    margin-bottom: 1.5rem;
+  }
+
+  /* Progress bar */
+  .progress-wrap {
+    margin: 1.5rem auto 0;
+    max-width: 320px;
+  }
+
+  .progress-label {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .progress-bar {
+    height: 3px;
+    background: var(--gold-light);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 2px;
+    transition: width 0.6s ease;
+  }
+
+  /* Intro text */
+  .intro {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--ink-mid);
+    line-height: 1.7;
+    text-align: center;
+    padding: 1.5rem 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Practice cards */
+  .practices {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 2rem;
+  }
+
+  .practice-card {
+    background: var(--cream);
+    border: 0.5px solid var(--gold-light);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .practice-card.completed {
+    border-color: var(--gold);
+    background: linear-gradient(135deg, #FFFDF8 0%, #FAF7EE 100%);
+  }
+
+  .practice-card.completed .card-top {
+    border-bottom-color: var(--gold-light);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    cursor: pointer;
+    border-bottom: 0.5px solid transparent;
+    transition: border-color 0.2s;
+  }
+
+  .card-top:hover { background: rgba(201, 176, 122, 0.05); }
+
+  .day-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--gold);
+    min-width: 36px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .practice-info { flex: 1; }
+
+  .practice-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 3px;
+  }
+
+  .practice-insight {
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    font-weight: 300;
+    color: var(--ink-soft);
+    font-style: italic;
+    line-height: 1.4;
+  }
+
+  .complete-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold-light);
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+    color: transparent;
+    font-size: 13px;
+  }
+
+  .complete-btn:hover {
+    border-color: var(--gold);
+    background: rgba(201, 176, 122, 0.1);
+  }
+
+  .completed .complete-btn {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: white;
+  }
+
+  /* Expandable reflection */
+  .card-body {
+    padding: 0 16px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+  }
+
+  .card-body.open {
+    max-height: 300px;
+    padding: 14px 16px 16px;
+  }
+
+  .listen-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    text-decoration: none;
+    border: 0.5px solid var(--gold);
+    border-radius: 20px;
+    padding: 5px 14px;
+    margin-bottom: 12px;
+    transition: background 0.2s;
+  }
+
+  .listen-link:hover { background: rgba(201, 176, 122, 0.1); }
+
+  .reflection-label {
+    font-family: 'Jost', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+
+  .reflection-prompt {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--ink-mid);
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+
+  .reflection-input {
+    width: 100%;
+    min-height: 60px;
+    background: var(--parchment);
+    border: 0.5px solid var(--gold-light);
+    border-radius: 4px;
+    padding: 8px 10px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    color: var(--ink);
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .reflection-input:focus { border-color: var(--gold); }
+  .reflection-input::placeholder { color: var(--gold-light); font-style: italic; }
+
+  .expand-toggle {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    margin-left: auto;
+    padding: 2px 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 2rem 0 1rem;
+    border-top: 0.5px solid var(--gold-light);
+  }
+
+  .footer-line {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--ink-mid);
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-cta {
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+  }
+
+  .footer-sub {
+    font-family: 'Jost', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+    margin-top: 1rem;
+  }
+
+  /* Completed state */
+  .practice-card.completed .practice-name { color: var(--gold-dark); }
+
+  /* Candle row */
+  .candle-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 1rem 0 1.5rem;
+  }
+
+  .candle-pip {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold-light);
+    transition: background 0.4s, transform 0.3s;
+  }
+
+  .candle-pip.lit {
+    background: var(--gold);
+    transform: scale(1.2);
+    box-shadow: 0 0 6px rgba(201, 176, 122, 0.5);
+  }
+
+  /* Mobile fixes */
+  @media (max-width: 480px) {
+    .header {
+      padding: 1.5rem 1rem 1.5rem;
+    }
+    .candle {
+      font-size: 22px;
+      margin-bottom: 0.75rem;
+    }
+    .title {
+      font-size: 28px;
+    }
+    .subtitle {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+    }
+    .series-label {
+      font-size: 10px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <span class="candle">🕯️</span>
+    <div class="series-label">Soul Growth Circle</div>
+    <h1 class="title">Return to Stillness</h1>
+    <div class="subtitle">Seven Practices · Seven Days · Seven Minutes</div>
+
+    <div class="candle-row" id="candleRow"></div>
+
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>Your journey</span>
+        <span id="progressText">0 of 7 complete</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="intro">Seven practices. Seven minutes each. One gentle return — to the body that has been holding you steady all along.</p>
+
+  <div class="practices" id="practiceList"></div>
+
+  <div class="footer">
+    <div class="footer-line">Your body is waiting for you. 🕯️</div>
+    <div class="footer-cta">Ready for what comes next?</div>
+    <div class="footer-sub">Soul Growth Circle · Return to Stillness</div>
+  <div style="margin-top:1.5rem; font-family:'Jost',sans-serif; font-size:10px; letter-spacing:0.1em; color:#B09870;">
+    <a href="https://tinalshafer.com/privacy-policy/" style="color:#B09870; text-decoration:none;" target="_blank">Privacy Policy</a>
+    &nbsp;·&nbsp;
+    <a href="https://tinalshafer.com/disclaimer/" style="color:#B09870; text-decoration:none;" target="_blank">Disclaimer</a>
+    &nbsp;·&nbsp;
+    <a href="https://tinalshafer.com/terms-conditions/" style="color:#B09870; text-decoration:none;" target="_blank">Terms & Conditions</a>
+  </div>
+  </div>
+
+</div>
+
+<script>
+const practices = [
+  {
+    name: "Feeling at Home in Yourself",
+    insight: "Your body is already here. Your mind is everywhere else. This is the practice of return.",
+    prompt: "What did you notice in your body during this practice?",
+    link: "https://www.skool.com/bodydialoguemethod/classroom/b11191e0?md=d2f5f9b1d6a645d6b2653154a8bad61e"
+  },
+  {
+    name: "Your Breath as a Bridge Back",
+    insight: "Breath doesn't need to be fixed or performed. It just needs to be noticed.",
+    prompt: "Where did you feel your breath most clearly today?",
+    link: "https://www.skool.com/bodydialoguemethod/classroom/b11191e0?md=c71d14c69058439f9fe2e3175784f245"
+  },
+  {
+    name: "Hearing What's Beneath the Noise",
+    insight: "Stillness isn't something you create. It's somewhere you return to.",
+    prompt: "What was waiting for you in the quiet room inside?",
+    link: "https://www.skool.com/bodydialoguemethod/classroom/b11191e0?md=f8cbe19d4ae349feace0e444c3b6ece2"
+  },
+  {
+    name: "The Quiet That's Already Yours",
+    insight: "Stress isn't the problem. Not listening to the signal beneath it is.",
+    prompt: "What was your body trying to tell you today?",
+    link: "https://www.skool.com/bodydialoguemethod/classroom/b11191e0?md=451302453f5d4b61a602d94d6c6b278e"
+  },
+  {
+    name: "Permission to Pause",
+    insight: "You don't have to earn stillness. You're allowed to just... stop.",
+    prompt: "What did it feel like to give yourself permission today?",
+    link: "https://www.skool.com/bodydialoguemethod/classroom/b11191e0?md=0d13e00cebb74ea5a8f18698ca0d28df"
+  },
+  {
+    name: "Meeting the Wisdom You've Overlooked",
+    insight: "Your highest wisdom doesn't shout. It whispers when you're finally still enough to hear it.",
+    prompt: "What arose when you got still enough to listen?",
+    link: "https://www.skool.com/bodydialoguemethod/classroom/b11191e0?md=5b7625069f0b4b3f96f18ce446707430"
+  },
+  {
+    name: "Carrying Stillness Into Real Life",
+    insight: "Stillness isn't about staying in the cave. It's about building a baseline you can return to.",
+    prompt: "What is one way you will return to yourself this week?",
+    link: "https://www.skool.com/bodydialoguemethod/classroom/b11191e0?md=dd9008c3f2404d628c33ac4607d4c3cf"
+  }
+];
+
+const saved = JSON.parse(localStorage.getItem('rts_tracker') || '{}');
+
+function save() {
+  localStorage.setItem('rts_tracker', JSON.stringify(saved));
+}
+
+function updateProgress() {
+  const done = practices.filter((_, i) => saved[i] && saved[i].done).length;
+  document.getElementById('progressFill').style.width = (done / 7 * 100) + '%';
+  document.getElementById('progressText').textContent = done + ' of 7 complete';
+  const pips = document.querySelectorAll('.candle-pip');
+  pips.forEach((pip, i) => {
+    pip.classList.toggle('lit', !!(saved[i] && saved[i].done));
+  });
+}
+
+function render() {
+  const list = document.getElementById('practiceList');
+  const row = document.getElementById('candleRow');
+
+  row.innerHTML = practices.map((_, i) =>
+    `<div class="candle-pip${saved[i] && saved[i].done ? ' lit' : ''}" id="pip${i}"></div>`
+  ).join('');
+
+  list.innerHTML = practices.map((p, i) => {
+    const isDone = saved[i] && saved[i].done;
+    const note = (saved[i] && saved[i].note) || '';
+    return `
+    <div class="practice-card${isDone ? ' completed' : ''}" id="card${i}">
+      <div class="card-top" onclick="toggleBody(${i})">
+        <div class="day-num">${i + 1}</div>
+        <div class="practice-info">
+          <div class="practice-name">${p.name}</div>
+          <div class="practice-insight">${p.insight}</div>
+        </div>
+        <span class="expand-toggle" id="toggle${i}">${isDone ? '✦' : '›'}</span>
+        <button class="complete-btn" onclick="markDone(event, ${i})" title="Mark complete">
+          ${isDone ? '✓' : ''}
+        </button>
+      </div>
+      <div class="card-body" id="body${i}">
+        <a class="listen-link" href="${p.link}">▶ Listen to Practice ${i + 1}</a>
+        <div class="reflection-label">After your practice</div>
+        <div class="reflection-prompt">${p.prompt}</div>
+        <textarea class="reflection-input" id="note${i}" placeholder="Write what arose..." onchange="saveNote(${i})">${note}</textarea>
+      </div>
+    </div>`;
+  }).join('');
+
+  updateProgress();
+}
+
+function toggleBody(i) {
+  const body = document.getElementById('body' + i);
+  body.classList.toggle('open');
+}
+
+function markDone(e, i) {
+  e.stopPropagation();
+  if (!saved[i]) saved[i] = {};
+  saved[i].done = !saved[i].done;
+  save();
+  render();
+}
+
+function saveNote(i) {
+  if (!saved[i]) saved[i] = {};
+  saved[i].note = document.getElementById('note' + i).value;
+  save();
+}
+
+render();
+</script>
+</body>
+</html>

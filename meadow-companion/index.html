@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex"/>
+<title>Your Meadow Companion · A Field Journal for Stillness Meadow</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --parchment:#F5F0E8; --parchment-dk:#EDE6D6;
+  --ink:#2C2416; --ink-mid:#5C4F3A; --ink-soft:#7A6C57; --ink-faint:#A89C86;
+  --gold:#C9A84C; --gold-light:#E8C870; --gold-pale:#F5E8B8; --gold-deep:#A07830;
+  --sage:#4a7a60; --sage-pale:#DCEBE2;
+  --border:rgba(139,104,64,0.2); --border-gold:rgba(201,168,76,0.45);
+  --shadow:rgba(44,36,22,0.08);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--parchment);color:var(--ink);font-family:"Jost",sans-serif;font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+.float-phrase{position:fixed;font-family:"Cormorant Garamond",serif;font-style:italic;color:rgba(160,120,48,0.12);font-size:clamp(11px,1.4vw,15px);white-space:nowrap;pointer-events:none;z-index:0;animation:floatAcross linear infinite;}
+@keyframes floatAcross{0%{transform:translateX(-110vw);opacity:0;}5%{opacity:1;}92%{opacity:1;}100%{transform:translateX(110vw);opacity:0;}}
+@media (prefers-reduced-motion: reduce){.float-phrase{display:none;}}
+
+header{background:linear-gradient(180deg,var(--parchment-dk) 0%,var(--parchment) 100%);border-bottom:1px solid var(--border-gold);padding:28px 22px 22px;position:relative;z-index:1;}
+.wrap{max-width:760px;margin:0 auto;position:relative;z-index:1;}
+.eyebrow{font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:var(--ink-soft);font-weight:500;}
+h1{font-family:"Cormorant Garamond",serif;font-weight:400;font-style:italic;font-size:clamp(28px,5vw,42px);line-height:1.1;margin:4px 0 2px;}
+h1 em{font-style:normal;color:var(--gold-deep);}
+.sub{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--ink-soft);font-size:16px;}
+
+main{padding:28px 18px 40px;}
+.intro{font-family:"Cormorant Garamond",serif;font-size:18px;color:var(--ink-mid);line-height:1.8;}
+.intro p{margin-bottom:12px;}
+.intro strong{font-weight:600;color:var(--ink);}
+
+.band{background:var(--sage-pale);border-left:3px solid var(--sage);border-radius:0 10px 10px 0;padding:14px 18px;margin:22px 0;font-size:14.5px;color:var(--ink-mid);}
+.band b{font-weight:500;color:var(--ink);}
+
+h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:24px;margin:34px 0 6px;color:var(--ink);}
+.h2-note{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--ink-soft);font-size:16px;margin-bottom:16px;}
+
+.practice{background:white;border:1px solid var(--border);border-radius:14px;margin-bottom:12px;box-shadow:0 2px 10px var(--shadow);overflow:hidden;}
+.practice[open]{border-color:var(--border-gold);}
+.practice summary{list-style:none;cursor:pointer;padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;}
+.practice summary::-webkit-details-marker{display:none;}
+.p-name{font-family:"Cormorant Garamond",serif;font-size:20px;font-weight:500;line-height:1.25;}
+.p-for{font-size:14px;color:var(--ink-mid);margin-top:2px;}
+.p-meta{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold-deep);font-weight:500;margin-top:6px;min-height:1em;}
+.chev{font-size:18px;color:var(--gold-deep);transition:transform .2s;}
+.practice[open] .chev{transform:rotate(90deg);}
+.p-body{padding:0 18px 18px;border-top:1px solid var(--border);}
+.p-insight{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:17px;color:var(--ink-soft);margin:14px 0 10px;}
+.p-link{display:inline-block;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--sage);text-decoration:none;font-weight:500;margin-bottom:14px;}
+.p-link:hover{text-decoration:underline;}
+
+.field{margin-bottom:14px;}
+.field label{display:block;font-family:"Cormorant Garamond",serif;font-size:17px;font-style:italic;color:var(--ink);margin-bottom:6px;}
+.field textarea{width:100%;min-height:84px;resize:vertical;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-family:"Jost",sans-serif;font-size:16px;font-weight:300;color:var(--ink);background:var(--parchment);line-height:1.6;}
+.field textarea:focus{outline:2px solid var(--gold-light);border-color:var(--gold);background:white;}
+.field-tools{display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap;}
+.btn{border:1.5px solid var(--border-gold);background:white;border-radius:999px;padding:7px 16px;font-family:"Jost",sans-serif;font-size:12px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-mid);cursor:pointer;}
+.btn:hover{background:var(--gold-pale);color:var(--gold-deep);}
+.btn.primary{background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:white;border-color:var(--gold-deep);}
+.btn.listening{background:var(--sage);color:white;border-color:var(--sage);}
+.btn.quiet{border-color:var(--border);color:var(--ink-soft);}
+.status{font-size:12.5px;color:var(--ink-soft);font-style:italic;}
+.save-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:4px;}
+
+.entries{margin-top:18px;}
+.entries-title{font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink-soft);font-weight:500;margin-bottom:8px;}
+.entry{background:var(--parchment);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:8px;}
+.entry-date{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold-deep);font-weight:500;}
+.entry dt{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--ink-soft);font-size:15px;margin-top:6px;}
+.entry dd{white-space:pre-wrap;font-size:15px;color:var(--ink);}
+.entry .del{float:right;background:none;border:none;color:var(--ink-faint);font-size:12px;cursor:pointer;text-decoration:underline;}
+
+.returning{background:linear-gradient(135deg,var(--parchment-dk) 0%,#EEE6D0 100%);border:1px solid var(--border-gold);border-radius:14px;padding:20px 22px;margin-top:30px;font-family:"Cormorant Garamond",serif;font-size:18px;color:var(--ink-mid);line-height:1.8;}
+.returning p{margin-bottom:10px;}
+.returning em{color:var(--ink);}
+
+.privacy{font-size:14px;color:var(--ink-mid);}
+.privacy p{margin-bottom:8px;}
+.journal-tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;}
+
+footer{max-width:760px;margin:0 auto;padding:22px 18px 40px;border-top:1px solid var(--border);text-align:center;position:relative;z-index:1;}
+.f-logo{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--ink-soft);font-size:14px;margin-bottom:8px;}
+.f-links a{font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-faint);text-decoration:none;margin:0 8px;}
+.f-cta{display:inline-block;margin-top:12px;padding:10px 24px;border:1px solid var(--border-gold);border-radius:999px;color:var(--gold-deep);font-size:11px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;}
+.sr{position:absolute;left:-9999px;}
+@media(max-width:520px){main{padding:22px 12px 32px;}.practice summary{padding:14px;}.p-body{padding:0 14px 14px;}}
+@media print{.float-phrase,.field,.journal-tools,.p-link,footer .f-cta{display:none;}.practice{break-inside:avoid;}}
+</style>
+</head>
+<body>
+
+<div class="float-phrase" style="top:24%;animation-duration:44s;">The return itself is the change.</div>
+<div class="float-phrase" style="top:58%;animation-duration:56s;animation-delay:16s;">Your body already knows the way.</div>
+<div class="float-phrase" style="top:80%;animation-duration:50s;animation-delay:30s;">There is always more of you to know.</div>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Soul Growth Circle · Stillness Meadow</div>
+    <h1>Your <em>Meadow</em> Companion</h1>
+    <p class="sub">A field journal for Stillness Meadow</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <p>Your time in the Meadow is as much about discovery as it is about stillness.</p>
+    <p>Perhaps you've noticed something about yourself that you hadn't recognized before. Perhaps something surprised you, or a question has begun to emerge.</p>
+    <p>Your Meadow Companion is a place to gather those discoveries. You can return to it during or after any of the seven practices.</p>
+    <p>Write a few words, speak your thoughts or spend a little time reflecting on what you've experienced.</p>
+    <p><strong>These are your discoveries, in your own words and at your own pace.</strong></p>
+  </section>
+
+  <div class="band"><b>Your journal stays with you.</b> What you write is kept only in this browser, on this device. It isn't sent to Soul Growth Circle or anyone else. <a href="#privacy">More about privacy</a></div>
+
+  <h2>Seven Ways to Return</h2>
+  <p class="h2-note">Open any practice to gather what you noticed. Come back to the same one as often as you like.</p>
+  <div id="practices"></div>
+
+  <section class="returning" aria-labelledby="ret-h">
+    <h2 id="ret-h" style="margin-top:0;">Coming back to the practices</h2>
+    <p>Once you've experienced all seven, use them differently.</p>
+    <p>Come back whenever you need one.</p>
+    <p><em>Some days you may need to settle into your body. Some days you may need to stop pushing. Some days you may need to listen. And some days you may just need a way back.</em></p>
+    <p>Each practice above says what it's for. Read through them and notice which one meets you where you are today.</p>
+    <p><em>Remember... You can always return.</em></p>
+  </section>
+
+  <section id="privacy" class="privacy" aria-labelledby="priv-h">
+    <h2 id="priv-h">Your privacy</h2>
+    <p>Your entries are saved only in this browser on this device. Nobody else can see them, including Tina.</p>
+    <p>Because of that, your journal won't follow you to another phone or computer, and clearing your browser's data or using a private window will clear it. If you'd like to keep a copy, download it below.</p>
+    <p>When you use <b>Speak</b>, your browser turns your voice into text. Some browsers do that through their own online speech service. If you'd rather keep everything on your device, type instead, or use your phone keyboard's own microphone.</p>
+    <div class="journal-tools">
+      <button class="btn" type="button" id="downloadBtn">Download my journal</button>
+      <button class="btn quiet" type="button" id="clearBtn">Clear my journal</button>
+    </div>
+    <p class="status" id="journalStatus" role="status" aria-live="polite"></p>
+  </section>
+</main>
+
+<footer>
+  <div class="f-logo">Soul Growth Studio · Tina L. Shafer</div>
+  <div class="f-links">
+    <a href="https://tinalshafer.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>
+    <a href="https://tinalshafer.com/terms-conditions/" target="_blank" rel="noopener">Terms of Use</a>
+    <a href="https://tinalshafer.com/disclaimer/" target="_blank" rel="noopener">Disclaimer</a>
+  </div>
+  <a class="f-cta" href="https://www.skool.com/meditation-revelation-circle-6646/classroom/ec0aa936?md=1225aa0ce4c34ff0b280e4c0204a4b48" target="_blank" rel="noopener">Back to Stillness Meadow 🍃</a>
+</footer>
+
+<script>
+const COURSE = "https://www.skool.com/meditation-revelation-circle-6646/classroom/ec0aa936?md=";
+const PRACTICES = [
+  { id:"home",       name:"Feel at Home in Your Body Again",            md:"f7c59158ee56454fa68e01d338d6ea64",
+    forWhen:"For when you're stuck in your head and need to come back into your body.",
+    insight:"You don't have to feel anything in particular. Just arrive." },
+  { id:"breath",     name:"Use Your Breath to Return Quickly",          md:"cc7d781d768148a1b4c006a76a42fce0",
+    forWhen:"For when you need a simple way to settle and come back without forcing yourself to calm down.",
+    insight:"One breath that actually moves is enough to begin." },
+  { id:"quiet",      name:"Find the Quiet Place Inside You",            md:"b5d4893e0e964e20a65b955f3c3383e7",
+    forWhen:"For when everything feels loud, busy, or scattered inside.",
+    insight:"The quiet is already there. We're just learning to find it." },
+  { id:"listen",     name:"Listen to What Your Body Is Telling You",    md:"eeee2fc823c1411da2b85d135bb00a46",
+    forWhen:"For when you're feeling tension, tightness, pressure, or something you can't quite shake.",
+    insight:"Your body has been speaking. This is where we start listening." },
+  { id:"stop",       name:"Give Yourself Permission to Stop",           md:"d8d1423d6a09490fa4b86aebb421e097",
+    forWhen:"For when you're tired or overwhelmed but still feel like you have to keep going.",
+    insight:"Stopping is not giving up. It is how we return." },
+  { id:"voice",      name:"Hear the Voice Inside You",                  md:"a236311a6a3e473f981ef08b9f68baa3",
+    forWhen:"For when you're looking for answers but can't hear yourself clearly underneath all the noise.",
+    insight:"Beneath the noise, there is something that knows." },
+  { id:"loud",       name:"Come Back to Yourself When Life Gets Loud",  md:"c362427bdf3747929fad9a93dbce1c9d",
+    forWhen:"For when life gets busy and you can feel yourself being pulled away from your center.",
+    insight:"The return itself is the change. It always was." },
+];
+const PROMPTS = [
+  { key:"before",   label:"Before you began, how did you feel?" },
+  { key:"shifted",  label:"Afterward, what has shifted, and what remains?" },
+  { key:"discover", label:"What may you have discovered?" },
+];
+const KEY = "meadow_companion_v1";
+
+function load(){ try{ const r = localStorage.getItem(KEY); if(r){ const s = JSON.parse(r); if(s && s.entries && s.drafts) return s; } }catch(e){} return { entries:{}, drafts:{} }; }
+let state = load();
+let storageOK = true;
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); storageOK = true; }catch(e){ storageOK = false; } return storageOK; }
+
+function esc(t){ return String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function fmtDate(iso){ try{ return new Date(iso).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric",year:"numeric"}); }catch(e){ return iso; } }
+
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let activeRec = null;
+
+function metaText(p){
+  const n = (state.entries[p.id] || []).length;
+  return n === 0 ? "" : (n === 1 ? "1 page in your journal" : n + " pages in your journal");
+}
+
+function render(){
+  const host = document.getElementById("practices");
+  host.innerHTML = "";
+  PRACTICES.forEach(p => {
+    const d = document.createElement("details");
+    d.className = "practice"; d.id = "p-" + p.id;
+    const draft = state.drafts[p.id] || {};
+    const fields = PROMPTS.map(q => {
+      const fid = p.id + "-" + q.key;
+      return `<div class="field">
+        <label for="${fid}">${q.label}</label>
+        <textarea id="${fid}" data-p="${p.id}" data-k="${q.key}" placeholder="A few words is plenty.">${esc(draft[q.key] || "")}</textarea>
+        <div class="field-tools">${SR ? `<button class="btn quiet speak" type="button" data-target="${fid}" aria-pressed="false">🎙️ Speak</button>` : ""}</div>
+      </div>`;
+    }).join("");
+    d.innerHTML = `
+      <summary>
+        <div>
+          <div class="p-name">${p.name}</div>
+          <div class="p-for">${p.forWhen}</div>
+          <div class="p-meta" id="meta-${p.id}">${metaText(p)}</div>
+        </div>
+        <span class="chev" aria-hidden="true">›</span>
+      </summary>
+      <div class="p-body">
+        <p class="p-insight">${p.insight}</p>
+        <a class="p-link" href="${COURSE + p.md}" target="_blank" rel="noopener">Go to this practice 🍃</a>
+        ${fields}
+        <div class="save-row">
+          <button class="btn primary keep" type="button" data-p="${p.id}">Keep this page</button>
+          <span class="status" id="st-${p.id}" role="status" aria-live="polite">${SR ? "" : "Tip: your keyboard's microphone lets you speak instead of typing."}</span>
+        </div>
+        <div class="entries" id="en-${p.id}"></div>
+      </div>`;
+    host.appendChild(d);
+    renderEntries(p.id);
+  });
+  wire();
+}
+
+function renderEntries(pid){
+  const box = document.getElementById("en-" + pid);
+  const list = state.entries[pid] || [];
+  if(!list.length){ box.innerHTML = ""; return; }
+  box.innerHTML = `<div class="entries-title">Your pages</div>` + list.slice().reverse().map(e => `
+    <div class="entry">
+      <button class="del" type="button" data-p="${pid}" data-id="${e.id}">Remove</button>
+      <div class="entry-date">${fmtDate(e.date)}</div>
+      <dl>${PROMPTS.filter(q => e[q.key]).map(q => `<dt>${q.label}</dt><dd>${esc(e[q.key])}</dd>`).join("")}</dl>
+    </div>`).join("");
+  box.querySelectorAll(".del").forEach(b => b.onclick = () => {
+    if(!confirm("Remove this page from your journal?")) return;
+    state.entries[pid] = (state.entries[pid] || []).filter(x => x.id !== b.dataset.id);
+    save(); renderEntries(pid); document.getElementById("meta-" + pid).textContent = metaText(PRACTICES.find(x => x.id === pid));
+  });
+}
+
+function wire(){
+  document.querySelectorAll("textarea[data-p]").forEach(t => {
+    t.addEventListener("input", () => {
+      const p = t.dataset.p, k = t.dataset.k;
+      state.drafts[p] = state.drafts[p] || {};
+      state.drafts[p][k] = t.value;
+      const ok = save();
+      document.getElementById("st-" + p).textContent = ok ? "Saved on this device as you write." : "This browser isn't letting the page save. Try a regular (not private) window.";
+    });
+  });
+  document.querySelectorAll(".keep").forEach(b => b.onclick = () => {
+    const p = b.dataset.p;
+    const d = state.drafts[p] || {};
+    const entry = { id: Date.now().toString(36), date: new Date().toISOString() };
+    let any = false;
+    PROMPTS.forEach(q => { const v = (d[q.key] || "").trim(); if(v){ entry[q.key] = v; any = true; } });
+    const st = document.getElementById("st-" + p);
+    if(!any){ st.textContent = "Write or speak a few words first, then keep the page."; return; }
+    state.entries[p] = state.entries[p] || [];
+    state.entries[p].push(entry);
+    state.drafts[p] = {};
+    const ok = save();
+    document.querySelectorAll(`textarea[data-p="${p}"]`).forEach(t => t.value = "");
+    renderEntries(p);
+    document.getElementById("meta-" + p).textContent = metaText(PRACTICES.find(x => x.id === p));
+    st.textContent = ok ? "Kept in your journal." : "This browser isn't letting the page save. Try a regular (not private) window.";
+  });
+  document.querySelectorAll(".speak").forEach(b => b.onclick = () => toggleSpeak(b));
+}
+
+function toggleSpeak(btn){
+  const ta = document.getElementById(btn.dataset.target);
+  const pid = ta.dataset.p;
+  const st = document.getElementById("st-" + pid);
+  if(activeRec){ const same = activeRec.btn === btn; activeRec.rec.stop(); if(same) return; }
+  const rec = new SR();
+  rec.lang = navigator.language || "en-US";
+  rec.interimResults = true;
+  rec.continuous = true;
+  const base = ta.value ? ta.value.replace(/\s*$/, " ") : "";
+  let finalText = "";
+  rec.onresult = ev => {
+    let interim = "";
+    for(let i = ev.resultIndex; i < ev.results.length; i++){
+      const r = ev.results[i];
+      if(r.isFinal) finalText += r[0].transcript + " "; else interim += r[0].transcript;
+    }
+    ta.value = base + finalText + interim;
+    ta.dispatchEvent(new Event("input"));
+  };
+  rec.onerror = ev => {
+    st.textContent = ev.error === "not-allowed" || ev.error === "service-not-allowed"
+      ? "The microphone isn't allowed for this page. You can allow it in your browser settings, or type instead."
+      : "Speaking didn't work this time. You can try again or type instead.";
+  };
+  rec.onend = () => {
+    btn.classList.remove("listening"); btn.textContent = "🎙️ Speak"; btn.setAttribute("aria-pressed","false");
+    ta.value = ta.value.replace(/\s+$/, ""); ta.dispatchEvent(new Event("input"));
+    if(activeRec && activeRec.rec === rec) activeRec = null;
+  };
+  try{
+    rec.start();
+    activeRec = { rec, btn };
+    btn.classList.add("listening"); btn.textContent = "● Listening… tap to stop"; btn.setAttribute("aria-pressed","true");
+    st.textContent = "Listening. Speak naturally, then tap again to stop.";
+  }catch(e){
+    st.textContent = "Speaking isn't available right now. You can type instead.";
+  }
+}
+
+document.getElementById("downloadBtn").onclick = () => {
+  const lines = ["Your Meadow Companion", "A field journal for Stillness Meadow", ""];
+  let count = 0;
+  PRACTICES.forEach(p => {
+    const list = state.entries[p.id] || [];
+    if(!list.length) return;
+    lines.push(p.name.toUpperCase());
+    list.forEach(e => {
+      count++;
+      lines.push(fmtDate(e.date));
+      PROMPTS.forEach(q => { if(e[q.key]) lines.push(q.label, e[q.key]); });
+      lines.push("");
+    });
+  });
+  const st = document.getElementById("journalStatus");
+  if(!count){ st.textContent = "Your journal doesn't have any kept pages yet."; return; }
+  const blob = new Blob([lines.join("\n")], { type:"text/plain" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "my-meadow-companion.txt";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  st.textContent = "Your journal was downloaded.";
+};
+
+document.getElementById("clearBtn").onclick = () => {
+  if(!confirm("Clear everything in your Meadow Companion on this device? This can't be undone.")) return;
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  state = { entries:{}, drafts:{} };
+  render();
+  document.getElementById("journalStatus").textContent = "Your journal on this device is clear.";
+};
+
+render();
+if(location.hash){ const el = document.querySelector(location.hash); if(el && el.tagName === "DETAILS"){ el.open = true; el.scrollIntoView(); } }
+</script>
+</body>
+</html>

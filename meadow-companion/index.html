@@ -314,7 +314,9 @@ function toggleSpeak(btn){
   };
   rec.onend = () => {
     btn.classList.remove("listening"); btn.textContent = "🎙️ Speak"; btn.setAttribute("aria-pressed","false");
-    ta.value = ta.value.replace(/\s+$/, ""); ta.dispatchEvent(new Event("input"));
+    if(st.textContent.startsWith("Listening")) st.textContent = "";
+    const trimmed = ta.value.replace(/\s+$/, "");
+    if(trimmed !== ta.value){ ta.value = trimmed; ta.dispatchEvent(new Event("input")); }
     if(activeRec && activeRec.rec === rec) activeRec = null;
   };
   try{

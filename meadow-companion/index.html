@@ -59,7 +59,8 @@ h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:24px;margin:
 .field textarea:focus{outline:2px solid var(--gold-light);border-color:var(--gold);background:white;}
 .field-tools{display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap;}
 .btn{border:1.5px solid var(--border-gold);background:white;border-radius:999px;padding:7px 16px;font-family:"Jost",sans-serif;font-size:12px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-mid);cursor:pointer;}
-.btn:hover{background:var(--gold-pale);color:var(--gold-deep);}
+@media (hover:hover){.btn:hover{background:var(--gold-pale);color:var(--gold-deep);}}
+.btn.listening:hover{background:var(--sage);color:white;}
 .btn.primary{background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:white;border-color:var(--gold-deep);}
 .btn.listening{background:var(--sage);color:white;border-color:var(--sage);}
 .btn.quiet{border-color:var(--border);color:var(--ink-soft);}
@@ -287,45 +288,71 @@ function wire(){
   document.querySelectorAll(".speak").forEach(b => b.onclick = () => toggleSpeak(b));
 }
 
+const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const MIC_BLOCKED = "This page can't use your microphone right now, and that's okay. Tap inside the box and use the microphone on your keyboard instead.";
+const MIC_MISSED = "Nothing came through that time. You can tap Speak again, or tap inside the box and use the microphone on your keyboard.";
+
+function resetSpeak(btn){
+  btn.classList.remove("listening");
+  btn.textContent = "🎙️ Speak";
+  btn.setAttribute("aria-pressed","false");
+  btn.blur();
+}
+
 function toggleSpeak(btn){
   const ta = document.getElementById(btn.dataset.target);
   const pid = ta.dataset.p;
   const st = document.getElementById("st-" + pid);
-  if(activeRec){ const same = activeRec.btn === btn; activeRec.rec.stop(); if(same) return; }
+  if(activeRec){
+    const prev = activeRec;
+    activeRec = null;
+    try{ prev.rec.stop(); }catch(e){}
+    resetSpeak(prev.btn);
+    const pst = document.getElementById("st-" + document.getElementById(prev.btn.dataset.target).dataset.p);
+    if(pst.textContent.startsWith("Listening")) pst.textContent = "";
+    if(prev.btn === btn) return;
+  }
   const rec = new SR();
   rec.lang = navigator.language || "en-US";
   rec.interimResults = true;
-  rec.continuous = true;
-  const base = ta.value ? ta.value.replace(/\s*$/, " ") : "";
-  let finalText = "";
-  rec.onresult = ev => {
-    let interim = "";
-    for(let i = ev.resultIndex; i < ev.results.length; i++){
-      const r = ev.results[i];
-      if(r.isFinal) finalText += r[0].transcript + " "; else interim += r[0].transcript;
-    }
-    ta.value = base + finalText + interim;
-    ta.dispatchEvent(new Event("input"));
-  };
-  rec.onerror = ev => {
-    st.textContent = ev.error === "not-allowed" || ev.error === "service-not-allowed"
-      ? "The microphone isn't allowed for this page. You can allow it in your browser settings, or type instead."
-      : "Speaking didn't work this time. You can try again or type instead.";
-  };
-  rec.onend = () => {
-    btn.classList.remove("listening"); btn.textContent = "🎙️ Speak"; btn.setAttribute("aria-pressed","false");
-    if(st.textContent.startsWith("Listening")) st.textContent = "";
+  rec.continuous = !IS_IOS;
+  // Words already in the box stay; new words are added after them.
+  const base = ta.value.trim() ? ta.value.replace(/\s*$/, " ") : "";
+  const isActive = () => activeRec && activeRec.rec === rec;
+  let finished = false;
+  const finish = (msg) => {
+    if(finished) return;
+    finished = true;
+    if(isActive()) activeRec = null;
+    resetSpeak(btn);
+    if(msg) st.textContent = msg;
+    else if(st.textContent.startsWith("Listening")) st.textContent = "";
     const trimmed = ta.value.replace(/\s+$/, "");
     if(trimmed !== ta.value){ ta.value = trimmed; ta.dispatchEvent(new Event("input")); }
-    if(activeRec && activeRec.rec === rec) activeRec = null;
   };
+  rec.onresult = ev => {
+    if(finished) return;
+    let heard = "";
+    for(let i = 0; i < ev.results.length; i++){
+      heard += ev.results[i][0].transcript;
+      if(ev.results[i].isFinal && !/\s$/.test(heard)) heard += " ";
+    }
+    ta.value = base + heard.replace(/^\s+/, "");
+    ta.dispatchEvent(new Event("input"));
+    st.textContent = "Listening. Speak naturally, then tap again to stop.";
+  };
+  rec.onerror = ev => {
+    const blocked = ev.error === "not-allowed" || ev.error === "service-not-allowed" || ev.error === "audio-capture";
+    finish(blocked ? MIC_BLOCKED : (ev.error === "aborted" ? "" : MIC_MISSED));
+  };
+  rec.onend = () => finish("");
   try{
     rec.start();
     activeRec = { rec, btn };
     btn.classList.add("listening"); btn.textContent = "● Listening… tap to stop"; btn.setAttribute("aria-pressed","true");
     st.textContent = "Listening. Speak naturally, then tap again to stop.";
   }catch(e){
-    st.textContent = "Speaking isn't available right now. You can type instead.";
+    finish(MIC_BLOCKED);
   }
 }
 
